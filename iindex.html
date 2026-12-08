@@ -71,5 +71,16 @@ function buy(name){showToast(name+' নির্বাচন করা হয়ে
 function filterCourses(cat,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.course').forEach(c=>c.style.display=cat==='all'||c.dataset.cat===cat?'block':'none')}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://dukftgqwgtoiuuljdvkb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hiosi1QdaZSM7vUZ7GBmZw_R9scriT";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
 </html>
