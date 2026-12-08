@@ -40,7 +40,13 @@ input[type=text]{padding:11px;border:1px solid var(--line);border-radius:9px;wid
 <div class="listitem"><div>📝 <b>সাপ্তাহিক মডেল টেস্ট</b><div class="meta">PDF · ৩.১ MB · প্রিমিয়াম</div></div><button class="btn" onclick="go('courses')">অ্যাক্সেস নিন</button></div></div></section>
 <section id="solver" class="page"><h1>Problem Solving</h1><p class="sub">প্রশ্ন জমা দিন—সমাধান ও ব্যাখ্যা পান।</p><div class="card"><h2>আপনার প্রশ্ন লিখুন</h2><label>বিষয়</label><input type="text" id="subject" placeholder="যেমন: গণিত / পদার্থবিজ্ঞান"><label>প্রশ্ন</label><input type="text" id="problem" placeholder="আপনার প্রশ্নটি লিখুন..."><button class="btn" onclick="submitProblem()">প্রশ্ন জমা দিন</button><p class="meta" id="problemMsg"></p></div><div class="notice">এটি ডেমো ফর্ম। বাস্তব প্রশ্ন জমা, ফাইল/ছবি আপলোড ও সমাধান ট্র্যাক করতে ব্যাকএন্ড সংযুক্ত করতে হবে।</div></section>
 <section id="games" class="page"><h1>Learning Games</h1><p class="sub">খেলতে খেলতে শেখো, নিজের স্কোর বাড়াও।</p><div class="card"><div class="row"><h2>⚡ Daily Brain Challenge</h2><span class="pill">+১০ পয়েন্ট</span></div><p id="question">৫ × ৬ + ২ = কত?</p><div id="answers"><button class="quizopt" onclick="answer(28)">২৮</button><button class="quizopt" onclick="answer(32)">৩২</button><button class="quizopt" onclick="answer(35)">৩৫</button></div><p id="quizMsg" class="meta">সঠিক উত্তর বেছে নাও।</p></div><div class="sectionhead"><h2>Leaderboard</h2></div><div class="card"><div class="listitem">🥇 Ayesha <b>2,450 pts</b></div><div class="listitem">🥈 Rahim <b>2,120 pts</b></div><div class="listitem">🥉 You <b>1,240 pts</b></div></div></section>
-<section id="courses" class="page"><h1>Course Marketplace</h1><p class="sub">ফ্রি ও প্রিমিয়াম কোর্স বেছে নিন।</p><div class="grid">
+<section id="courses" class="page">
+  <h1>Course Marketplace</h1>
+  <p class="sub">ফ্রি ও প্রিমিয়াম কোর্স বেছে নিন।</p>
+  <div class="grid" id="courseGrid">
+    <p>কোর্স লোড হচ্ছে...</p>
+  </div>
+</section>
 <div class="card"><div class="course-art">📐</div><span class="pill">Free</span><h3>গণিত ফাউন্ডেশন</h3><p class="meta">ক্লাস ৬–৮ · ২০ লেকচার</p><div class="row"><b class="price">৳০</b><button class="btn" onclick="enroll('গণিত ফাউন্ডেশন')">Enroll</button></div></div>
 <div class="card"><div class="course-art green">⚛️</div><span class="pill">Popular</span><h3>Physics Masterclass</h3><p class="meta">ক্লাস ৯–১০ · ৩২ লেকচার</p><div class="row"><b class="price">৳৯৯৯</b><button class="btn" onclick="buy('Physics Masterclass',999)">কিনুন</button></div></div>
 <div class="card"><div class="course-art orange">🧬</div><span class="pill">Premium</span><h3>Biology Complete Course</h3><p class="meta">ক্লাস ৯–১০ · ২৮ লেকচার</p><div class="row"><b class="price">৳৭৯৯</b><button class="btn" onclick="buy('Biology Complete Course',799)">কিনুন</button></div></div></div></section>
@@ -68,6 +74,35 @@ const supabaseUrl = "https://dukftgqwgtoiuuljdvkb.supabase.co/rest/v1/";
 const supabaseKey = "sb_publishable_hiosi1QdaZSM7vUZ7GBmZw_R9Xmm3_T";
 
 const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+async function loadCourses() {
+  const { data, error } = await supabase
+    .from('courses')
+    .select('*')
+    .eq('status', 'published');
+
+  const grid = document.getElementById('courseGrid');
+
+  if (error) {
+    grid.innerHTML = '<p>কোর্স লোড করা যায়নি।</p>';
+    console.error(error);
+    return;
+  }
+
+  grid.innerHTML = data.map(course => `
+    <div class="card">
+      <div class="course-art">🎓</div>
+      <span class="pill">Published</span>
+      <h3>${course.title}</h3>
+      <p class="meta">${course.description || ''}</p>
+      <div class="row">
+        <b class="price">৳${course.price || 0}</b>
+      </div>
+    </div>
+  `).join('');
+}
+
+loadCourses();
+  
 </script>
 </body>
 </html>
