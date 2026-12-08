@@ -61,4 +61,13 @@ let orders=[];function buy(name,price){orders.push({name,price});renderOrders();
 function enroll(name){alert(name+' কোর্সে এনরোল করার ডেমো সম্পন্ন।')}
 function renderOrders(){document.getElementById('orderList').innerHTML=orders.map(o=>`<div class="listitem"><b>${o.name}</b><span>৳${o.price} · <span class="pill">Pending</span></span></div>`).join('')}
 document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'){let q=e.target.value.toLowerCase();let found=[...document.querySelectorAll('.card h3')].find(h=>h.textContent.toLowerCase().includes(q));if(found){let section=found.closest('.page');if(section)go(section.id)}else alert('এই ডেমোতে ফলাফল পাওয়া যায়নি।')}});
-</script></body></html>
+</script> 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseUrl = "https://dukftgqwgtoiuuljdvkb.supabase.co/rest/v1/";
+const supabaseKey = "sb_publishable_hiosi1QdaZSM7vUZ7GBmZw_R9Xmm3_T";
+
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+</script>
+</body>
+</html>
